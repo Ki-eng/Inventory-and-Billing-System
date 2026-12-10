@@ -21,6 +21,9 @@ $sql = 'SELECT p.id, p.sku, p.name, p.price, p.stock, p.reorder_level, p.is_acti
 if (($_GET['low'] ?? '') === '1') {
     $sql .= ' AND p.stock <= p.reorder_level AND p.is_active = 1';
 }
+if (($_GET['active'] ?? '') === '1') {
+    $sql .= ' AND p.is_active = 1';
+}
 $sql .= ' ORDER BY p.name LIMIT 50';
 
 $stmt = $pdo->prepare($sql);
