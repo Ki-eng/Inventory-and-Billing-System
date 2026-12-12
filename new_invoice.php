@@ -200,6 +200,8 @@ $customers = $pdo->query('SELECT id, name, phone FROM customers ORDER BY name')-
     document.getElementById('cartField').value =
       JSON.stringify(cart.map(i => ({ id: i.id, qty: i.qty })));
     document.getElementById('customerField').value = document.getElementById('customer').value;
+    // Prevent double-clicks from saving twice.
+    ev.target.querySelector('input[type=submit]').disabled = true;
   });
 
   searchEl.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 300); });
