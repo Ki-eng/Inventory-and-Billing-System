@@ -45,6 +45,15 @@ $items = $stmt->fetchAll();
     table { width: 100%; border-collapse: collapse; color: #fff; }
     th, td { padding: 8px; border-bottom: 1px solid #555; text-align: left; }
     .num { text-align: right; }
+    @media print {
+           body { background: #fff !important; }
+           .box { position: static !important; transform: none !important; width: 100% !important;
+                  max-width: none !important; background: #fff !important; box-shadow: none !important;
+                  padding: 0 !important; }
+           .box, .box * { color: #000 !important; }
+            th, td { border-bottom: 1px solid #000 !important; }
+           .no-print { display: none !important; }
+}
   </style>
 </head>
 <body>
@@ -71,8 +80,12 @@ $items = $stmt->fetchAll();
         <th class="num"><?= e(number_format((float)$inv['total'], 2)) ?></th>
       </tr>
     </table>
-    <p><a href="<?= BASE_URL ?>/new_invoice.php">New invoice</a> |
-       <a href="<?= BASE_URL ?>/auth/dashboard.php">Dashboard</a></p>
+    <p class="no-print">
+      <button type="button" onclick="window.print()">Print</button>
+      <a href="<?= BASE_URL ?>/new_invoice.php">New invoice</a> |
+      <a href="<?= BASE_URL ?>/invoices.php">All invoices</a> |
+      <a href="<?= BASE_URL ?>/auth/dashboard.php">Dashboard</a>
+    </p>
   </div>
 </body>
 </html>

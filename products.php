@@ -111,6 +111,7 @@ $isAdmin = ($_SESSION['role'] === 'admin');
       timer = setTimeout(load, 300);
     });
     lowEl.addEventListener('change', load);
+    lowEl.checked = <?= (($_GET['low'] ?? '') === '1') ? 'true' : 'false' ?>;
     load();
   </script>
 </body>
